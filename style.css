@@ -1,0 +1,73 @@
+:root {
+  --primair: #0f766e;
+  --achtergrond: #f1f5f9;
+  --kaart: #ffffff;
+  --tekst: #0f172a;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--achtergrond);
+  color: var(--tekst);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--primair);
+  color: white;
+}
+
+.topbar h1 { margin: 0; font-size: 1.25rem; }
+
+.badge {
+  font-size: .8rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.2);
+}
+
+/* MOBIEL (standaard): één kolom */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.card {
+  background: var(--kaart);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+
+.card h2 { margin: 0 0 .5rem; font-size: 1rem; color: #475569; }
+.value   { margin: 0; font-size: 2.5rem; font-weight: 700; }
+
+/* Knoppen: minstens 44px hoog = goed te raken met een vinger */
+.btn {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primair);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* TABLET en groter: drie kolommen */
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}
